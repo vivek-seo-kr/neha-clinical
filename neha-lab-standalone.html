@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEHA CLINICAL LAB | Precision Diagnostics in Dharamshala</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        [x-cloak] { display: none !important; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body x-data="{ isMenuOpen: false, scrolled: false, activeFaq: null }" @scroll.window="scrolled = (window.pageYOffset > 20)">
+
+    <!-- Navigation -->
+    <nav :class="scrolled ? 'glass py-3 shadow-sm' : 'bg-transparent py-5'" class="fixed top-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-emerald-600 p-2 rounded-lg">
+                    <i data-lucide="activity" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight text-slate-900 uppercase">Neha Clinical Lab</span>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#about" class="text-sm font-medium text-slate-600 hover:text-emerald-600 transition-colors">About</a>
+                <a href="#services" class="text-sm font-medium text-slate-600 hover:text-emerald-600 transition-colors">Services</a>
+                <a href="#process" class="text-sm font-medium text-slate-600 hover:text-emerald-600 transition-colors">Process</a>
+                <a href="#reviews" class="text-sm font-medium text-slate-600 hover:text-emerald-600 transition-colors">Reviews</a>
+                <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-emerald-600 transition-colors">Directions</a>
+                <a href="#contact" class="bg-emerald-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200">
+                    Contact Us
+                </a>
+            </div>
+
+            <button class="lg:hidden p-2" @click="isMenuOpen = !isMenuOpen">
+                <i x-show="!isMenuOpen" data-lucide="menu"></i>
+                <i x-show="isMenuOpen" data-lucide="x"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div x-show="isMenuOpen" 
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 -translate-y-4"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 translate-y-0"
+         x-transition:leave-end="opacity-0 -translate-y-4"
+         class="fixed inset-0 z-40 bg-white pt-24 px-6 lg:hidden" x-cloak>
+        <div class="flex flex-col gap-6 text-center">
+            <a href="#about" @click="isMenuOpen = false" class="text-2xl font-bold text-slate-800">About</a>
+            <a href="#services" @click="isMenuOpen = false" class="text-2xl font-bold text-slate-800">Services</a>
+            <a href="#process" @click="isMenuOpen = false" class="text-2xl font-bold text-slate-800">Process</a>
+            <a href="#reviews" @click="isMenuOpen = false" class="text-2xl font-bold text-slate-800">Reviews</a>
+            <a href="#contact" @click="isMenuOpen = false" class="text-2xl font-bold text-slate-800">Directions</a>
+            <a href="#contact" @click="isMenuOpen = false" class="bg-emerald-600 text-white py-4 rounded-xl text-xl font-bold">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
+        <div class="absolute top-0 right-0 -z-10 w-1/2 h-full bg-emerald-50/50 rounded-bl-[100px]"></div>
+        <div class="max-w-7xl mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-12 items-center">
+            <div class="opacity-0 translate-x-[-30px] transition-all duration-700 ease-out" id="hero-content">
+                <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+                    <i data-lucide="award" class="w-4 h-4"></i>
+                    5.0 Rated Diagnostic Center
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 leading-[1.1] mb-6">
+                    Precision Diagnostics <br />
+                    <span class="text-emerald-600">At Your Doorstep.</span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 max-w-lg leading-relaxed">
+                    Experience world-class clinical laboratory services in Dharamshala. 
+                    We provide accurate results with 24/7 availability and professional home collection.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://share.google/GtvTVac5uFfTlfNQ2" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-emerald-700 transition-all shadow-xl shadow-emerald-200 flex items-center justify-center gap-2 group">
+                        Get Directions
+                        <i data-lucide="map-pin" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                    </a>
+                    <div class="flex items-center gap-4 px-4 py-2">
+                        <div class="flex -space-x-2">
+                            <img src="https://picsum.photos/seed/user1/100/100" class="w-10 h-10 rounded-full border-2 border-white bg-slate-200" alt="User" referrerPolicy="no-referrer">
+                            <img src="https://picsum.photos/seed/user2/100/100" class="w-10 h-10 rounded-full border-2 border-white bg-slate-200" alt="User" referrerPolicy="no-referrer">
+                            <img src="https://picsum.photos/seed/user3/100/100" class="w-10 h-10 rounded-full border-2 border-white bg-slate-200" alt="User" referrerPolicy="no-referrer">
+                            <img src="https://picsum.photos/seed/user4/100/100" class="w-10 h-10 rounded-full border-2 border-white bg-slate-200" alt="User" referrerPolicy="no-referrer">
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                                <span class="font-bold text-slate-900">5.0</span>
+                            </div>
+                            <p class="text-xs text-slate-500">From 80+ happy patients</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative opacity-0 scale-90 transition-all duration-700 ease-out delay-200" id="hero-image">
+                <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://picsum.photos/seed/lab/800/1000" alt="Modern Laboratory" class="w-full h-auto object-cover" referrerPolicy="no-referrer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/40 to-transparent"></div>
+                </div>
+                
+                <!-- Floating Info Cards -->
+                <div class="absolute -bottom-6 -left-6 z-20 glass p-5 rounded-2xl shadow-xl max-w-[200px] animate-bounce-slow">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="bg-emerald-100 p-2 rounded-lg text-emerald-600">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-bold text-sm">Open 24/7</span>
+                    </div>
+                    <p class="text-xs text-slate-500">Always available for your health needs.</p>
+                </div>
+
+                <div class="absolute top-10 -right-6 z-20 glass p-5 rounded-2xl shadow-xl max-w-[200px] animate-bounce-slow-delayed">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="bg-blue-100 p-2 rounded-lg text-blue-600">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-bold text-sm">Certified</span>
+                    </div>
+                    <p class="text-xs text-slate-500">High precision diagnostic standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-emerald-600 uppercase tracking-widest mb-3">Simple & Efficient</h2>
+                <h3 class="text-3xl md:text-5xl font-bold text-slate-900">How It Works</h3>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8 relative">
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-emerald-100 -translate-y-1/2 -z-10"></div>
+                
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm relative">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold shadow-lg">1</div>
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Call to Book</h4>
+                    <p class="text-slate-500 text-sm">Schedule your test via a quick phone call.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm relative">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold shadow-lg">2</div>
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="test-tube" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Sample Collection</h4>
+                    <p class="text-slate-500 text-sm">Visit our lab or request home collection.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm relative">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold shadow-lg">3</div>
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="microscope" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Expert Analysis</h4>
+                    <p class="text-slate-500 text-sm">Samples processed in our high-tech lab.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm relative">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold shadow-lg">4</div>
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Get Reports</h4>
+                    <p class="text-slate-500 text-sm">Receive digital reports within hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-emerald-600 uppercase tracking-widest mb-3">Our Expertise</h2>
+                <h3 class="text-3xl md:text-5xl font-bold text-slate-900">Comprehensive Lab Services</h3>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-emerald-200 hover:bg-emerald-50/30 transition-all group">
+                    <div class="bg-white w-14 h-14 rounded-2xl shadow-sm flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                        <i data-lucide="test-tube" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Blood Tests</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">Comprehensive hematology and biochemistry profiles.</p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-emerald-200 hover:bg-emerald-50/30 transition-all group">
+                    <div class="bg-white w-14 h-14 rounded-2xl shadow-sm flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                        <i data-lucide="home" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Home Collection</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">Professional sample collection at your doorstep.</p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-emerald-200 hover:bg-emerald-50/30 transition-all group">
+                    <div class="bg-white w-14 h-14 rounded-2xl shadow-sm flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Health Packages</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">Full body checkups and specialized screening panels.</p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-emerald-200 hover:bg-emerald-50/30 transition-all group">
+                    <div class="bg-white w-14 h-14 rounded-2xl shadow-sm flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                        <i data-lucide="microscope" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Diagnostic Imaging</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">Advanced diagnostic services with precision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1">
+                <h2 class="text-sm font-bold text-emerald-600 uppercase tracking-widest mb-3">Why Choose Us</h2>
+                <h3 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">
+                    Dharamshala's Most Trusted <br /> Diagnostic Partner
+                </h3>
+                <p class="text-slate-600 mb-8 leading-relaxed">
+                    Located in the heart of Dharamshala at the New City Library Building, Neha Clinical Lab has been serving the Kangra region with unwavering commitment to accuracy and patient care.
+                </p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-100 p-1 rounded-full text-emerald-600">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-semibold text-slate-700">Advanced Automated Analyzers</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-100 p-1 rounded-full text-emerald-600">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-semibold text-slate-700">Qualified & Experienced Pathologists</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-100 p-1 rounded-full text-emerald-600">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-semibold text-slate-700">Fastest Report Turnaround Time</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-100 p-1 rounded-full text-emerald-600">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-semibold text-slate-700">Hygienic & Safe Environment</span>
+                    </div>
+                </div>
+            </div>
+            <div class="order-1 md:order-2 grid grid-cols-2 gap-4">
+                <div class="space-y-4 pt-8">
+                    <img src="https://picsum.photos/seed/lab1/400/500" alt="Lab" class="rounded-2xl shadow-lg" referrerPolicy="no-referrer">
+                    <div class="bg-emerald-600 p-6 rounded-2xl text-white">
+                        <div class="text-4xl font-bold mb-1">15+</div>
+                        <div class="text-xs uppercase font-bold opacity-80">Years of Excellence</div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="text-4xl font-bold text-emerald-600 mb-1">80+</div>
+                        <div class="text-xs uppercase font-bold text-slate-400 tracking-wider">5-Star Reviews</div>
+                    </div>
+                    <img src="https://picsum.photos/seed/lab2/400/500" alt="Lab" class="rounded-2xl shadow-lg" referrerPolicy="no-referrer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-emerald-600 uppercase tracking-widest mb-3">Got Questions?</h2>
+                <h3 class="text-3xl md:text-5xl font-bold text-slate-900">Frequently Asked Questions</h3>
+            </div>
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                    <button @click="activeFaq = (activeFaq === 0 ? null : 0)" class="w-full px-8 py-6 flex justify-between items-center text-left hover:bg-slate-50 transition-all">
+                        <span class="font-bold text-slate-900">Do I need to fast before a blood test?</span>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-emerald-600 transition-transform" :class="activeFaq === 0 ? 'rotate-90' : ''"></i>
+                    </button>
+                    <div x-show="activeFaq === 0" x-collapse class="px-8 pb-6 text-slate-600 text-sm leading-relaxed">
+                        For most blood tests like Lipid Profile or Blood Sugar, 8-12 hours of fasting is required. You can drink plain water.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                    <button @click="activeFaq = (activeFaq === 1 ? null : 1)" class="w-full px-8 py-6 flex justify-between items-center text-left hover:bg-slate-50 transition-all">
+                        <span class="font-bold text-slate-900">How long does it take to get the reports?</span>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-emerald-600 transition-transform" :class="activeFaq === 1 ? 'rotate-90' : ''"></i>
+                    </button>
+                    <div x-show="activeFaq === 1" x-collapse class="px-8 pb-6 text-slate-600 text-sm leading-relaxed">
+                        Most routine reports are available within 4-6 hours. Specialized tests may take 24-48 hours.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                    <button @click="activeFaq = (activeFaq === 2 ? null : 2)" class="w-full px-8 py-6 flex justify-between items-center text-left hover:bg-slate-50 transition-all">
+                        <span class="font-bold text-slate-900">Is home collection available on Sundays?</span>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-emerald-600 transition-transform" :class="activeFaq === 2 ? 'rotate-90' : ''"></i>
+                    </button>
+                    <div x-show="activeFaq === 2" x-collapse class="px-8 pb-6 text-slate-600 text-sm leading-relaxed">
+                        Yes, we are open 24/7, and our home collection service is available every day, including Sundays and holidays.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                    <button @click="activeFaq = (activeFaq === 3 ? null : 3)" class="w-full px-8 py-6 flex justify-between items-center text-left hover:bg-slate-50 transition-all">
+                        <span class="font-bold text-slate-900">Can I get my reports online?</span>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-emerald-600 transition-transform" :class="activeFaq === 3 ? 'rotate-90' : ''"></i>
+                    </button>
+                    <div x-show="activeFaq === 3" x-collapse class="px-8 pb-6 text-slate-600 text-sm leading-relaxed">
+                        Absolutely! We send digital reports via WhatsApp and Email as soon as they are ready.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="text-sm font-bold text-emerald-600 uppercase tracking-widest mb-3">Testimonials</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold text-slate-900">What Our Patients Say</h3>
+                </div>
+                <div class="flex items-center gap-4 bg-slate-50 px-6 py-3 rounded-2xl border border-slate-100">
+                    <div class="flex text-yellow-400">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <span class="font-bold text-slate-900">5.0 Rating</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 relative">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-700 italic mb-6 leading-relaxed">"Home Collection service is also very good n upto the mark."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold">A</div>
+                        <span class="font-bold text-slate-900">Avni kour</span>
+                    </div>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 relative">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-700 italic mb-6 leading-relaxed">"Amazing place, nice service, very professional."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold">L</div>
+                        <span class="font-bold text-slate-900">Lucie Vildnerova</span>
+                    </div>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 relative">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-700 italic mb-6 leading-relaxed">"Best lab in dharamshala and good work 👍"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold">A</div>
+                        <span class="font-bold text-slate-900">Aman Deep</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location -->
+    <section id="contact" class="py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="text-sm font-bold text-emerald-400 uppercase tracking-widest mb-3">Get In Touch</h2>
+                <h3 class="text-3xl md:text-5xl font-bold mb-8">Ready to serve you, <br /> 24 hours a day.</h3>
+                
+                <div class="space-y-8">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-xl">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-emerald-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Our Location</h4>
+                            <p class="text-slate-400 leading-relaxed">
+                                New City Library Building, Shyam Nagar Road, <br />
+                                Ram Nagar, Dharamshala, Himachal Pradesh 176215
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-xl">
+                            <i data-lucide="clock" class="w-6 h-6 text-emerald-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Working Hours</h4>
+                            <p class="text-slate-400">Open 24 Hours (Mon - Sun)</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-xl">
+                            <i data-lucide="phone" class="w-6 h-6 text-emerald-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Contact Support</h4>
+                            <p class="text-slate-400">Available for queries and home collection booking.</p>
+                            <a href="tel:#" class="text-emerald-400 font-bold text-xl mt-2 block hover:underline">Call Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 md:p-10 text-slate-900 shadow-2xl">
+                <h4 class="text-2xl font-bold mb-4">Find Us on Map</h4>
+                <p class="text-slate-500 text-sm mb-6">We are conveniently located in the New City Library Building. Click below to open directions in Google Maps.</p>
+                
+                <div class="aspect-video w-full bg-slate-100 rounded-2xl mb-8 overflow-hidden relative group cursor-pointer" onclick="window.open('https://share.google/GtvTVac5uFfTlfNQ2', '_blank')">
+                    <img src="https://picsum.photos/seed/map-placeholder/800/450" alt="Map Location" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" referrerPolicy="no-referrer">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="bg-white p-4 rounded-full shadow-xl text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                            <i data-lucide="map-pin" class="w-8 h-8"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur p-3 rounded-xl text-xs font-bold flex items-center justify-between">
+                        <span>Ram Nagar, Dharamshala</span>
+                        <span class="text-emerald-600">Open Map</span>
+                    </div>
+                </div>
+
+                <a href="https://share.google/GtvTVac5uFfTlfNQ2" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-100 flex items-center justify-center gap-2">
+                    Open in Google Maps
+                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-slate-950 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <i data-lucide="activity" class="text-emerald-500 w-6 h-6"></i>
+                <span class="font-bold text-xl text-white uppercase">Neha Clinical Lab</span>
+            </div>
+            <p class="text-slate-500 text-sm">
+                © <span id="year"></span> Neha Clinical Lab. All rights reserved. 
+                <span class="mx-2">|</span>
+                Serving Kangra & Dharamshala
+            </p>
+            <div class="flex gap-6">
+                <a href="#" class="text-slate-400 hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="text-slate-400 hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Simple scroll animations
+        window.addEventListener('load', () => {
+            const heroContent = document.getElementById('hero-content');
+            const heroImage = document.getElementById('hero-image');
+            
+            heroContent.style.opacity = '1';
+            heroContent.style.transform = 'translateX(0)';
+            
+            heroImage.style.opacity = '1';
+            heroImage.style.transform = 'scale(1)';
+        });
+    </script>
+
+    <style>
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-slow {
+            animation: bounce-slow 4s ease-in-out infinite;
+        }
+        .animate-bounce-slow-delayed {
+            animation: bounce-slow 5s ease-in-out infinite 1s;
+        }
+    </style>
+</body>
+</html>
